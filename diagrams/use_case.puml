@@ -1,0 +1,38 @@
+@startuml UseCaseDiagram
+left to right direction
+skinparam packageStyle rectangle
+
+actor Member
+actor Admin
+
+rectangle "Visiting Card Creation System" {
+    (Register) as UC1
+    (Login) as UC2
+    (Create Card) as UC3
+    (Upload Design) as UC4
+    (Select Quantity) as UC5
+    (Place Order) as UC6
+    (View Orders) as UC7
+    
+    (Check Member Information) as UC8
+    (Check Card Design) as UC9
+    (Approve Request) as UC10
+    (Create Bill) as UC11
+    (View Reports) as UC12
+}
+
+Member --> UC1
+Member --> UC2
+Member --> UC3
+Member --> UC4
+Member --> UC5
+Member --> UC6
+Member --> UC7
+
+Admin --> UC8
+Admin --> UC9
+Admin --> UC10
+Admin --> UC11
+Admin --> UC12
+
+@enduml

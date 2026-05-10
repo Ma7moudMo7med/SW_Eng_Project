@@ -1,0 +1,17 @@
+@startuml SequenceRegistration
+actor Member
+participant "React Frontend" as FE
+participant "ASP.NET API" as API
+database "SQL Server" as DB
+
+Member -> FE : Enters Registration Details
+FE -> FE : Validate Form Input
+FE -> API : POST /api/auth/register (UserDetails)
+API -> API : Validate Model State
+API -> DB : Check if Email exists
+DB --> API : Email not found
+API -> DB : Save User Entity
+DB --> API : Success
+API --> FE : 200 OK (Registration Successful)
+FE --> Member : Display Success Message
+@enduml

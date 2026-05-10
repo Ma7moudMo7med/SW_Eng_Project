@@ -1,0 +1,13 @@
+@VisitingCardApi_HostAddress = http://localhost:5046
+
+#if (EnableOpenAPI)
+GET {{VisitingCardApi_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+#endif
+
+GET {{VisitingCardApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

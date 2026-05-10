@@ -1,0 +1,63 @@
+@startuml ClassDiagram
+skinparam classAttributeIconSize 0
+
+abstract class User {
+    +int Id
+    +String FullName
+    +String Email
+    +String Password
+    +String PhoneNumber
+    +register()
+    +login()
+}
+
+class Member {
+    +createCard()
+    +placeOrder()
+    +viewOrders()
+}
+
+class Admin {
+    +checkMemberInfo()
+    +approveRequest()
+    +createBill()
+}
+
+class Card {
+    +int Id
+    +String Title
+    +String Description
+    +Design design
+}
+
+class Design {
+    +int Id
+    +String ImagePath
+    +DateTime UploadDate
+}
+
+class Order {
+    +int Id
+    +int MemberId
+    +int CardId
+    +int Quantity
+    +String Status
+    +DateTime OrderDate
+}
+
+class Bill {
+    +int Id
+    +int OrderId
+    +double Amount
+    +DateTime BillDate
+}
+
+User <|-- Member
+User <|-- Admin
+
+Member "1" -- "*" Order
+Order "1" -- "1" Card
+Card "1" -- "1" Design
+Order "1" -- "0..1" Bill
+
+@enduml
